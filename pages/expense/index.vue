@@ -1,22 +1,22 @@
-﻿<template>
+<template>
   <view class="expense-page">
     <!-- 总览卡片 -->
     <view class="overview-card">
       <text class="overview-title">本月支出</text>
-      <text class="overview-amount">{{ formatCurrency(stats?.month_amount || 0) }}</text>
+      <text class="overview-amount">{{ formatCurrency(monthAmount) }}</text>
       <view class="overview-row">
         <view class="overview-item">
           <text class="ov-label">本月发票</text>
-          <text class="ov-value">{{ stats?.month_count || 0 }} 张</text>
+          <text class="ov-value">{{ monthCount }} 张</text>
         </view>
         <view class="overview-item">
           <text class="ov-label">本月日均</text>
-          <text class="ov-value">{{ formatCurrency(stats?.daily_avg || 0) }}</text>
+          <text class="ov-value">{{ formatCurrency(dailyAvg) }}</text>
         </view>
         <view class="overview-item">
           <text class="ov-label">同比</text>
-          <text class="ov-value" :class="stats?.trend > 0 ? 'text-danger' : 'text-success'">
-            {{ stats?.trend > 0 ? '+' : '' }}{{ stats?.trend || 0 }}%
+          <text class="ov-value" :class="trendClass">
+            {{ trendText }}
           </text>
         </view>
       </view>
@@ -67,9 +67,18 @@ import { formatCurrency } from '@/utils/format'
 export default {
   computed: {
     ...mapGetters('invoice', ['expenseStats']),
-    stats() { return this.expenseStats },
-    categories() { return this.stats?.categories || [] },
-    trendData() { return this.stats?.monthly_trend || [] }
+    stats() { return this.expenseStats || {} },
+    monthAmount() { return this.stats.month_amount || 0 },
+    monthCount() { return this.stats.month_count || 0 },
+    dailyAvg() { return this.stats.daily_avg || 0 },
+    trend() { return this.stats.trend || 0 },
+    trendClass() { return this.trend > 0 ? 'text-danger' : 'text-success' },
+    trendText() {
+      const t = this.trend
+      return (t > 0 ? '+' : '') + t + '%'
+    },
+    categories() { return this.stats.categories || [] },
+    trendData() { return this.stats.monthly_trend || [] }
   },
   methods: {
     formatCurrency,

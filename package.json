@@ -1,7 +1,7 @@
-﻿{
+{
   "name": "invoice-mini-app",
   "version": "1.0.0",
-  "description": "发票识别与费用管理小程序 - 财税SaaS AI应用",
+  "description": "发票识别与费用管理小程序",
   "main": "main.js",
   "scripts": {
     "dev:mp-weixin": "cross-env NODE_ENV=development UNI_PLATFORM=mp-weixin vue-cli-service uni-build --watch",
@@ -9,24 +9,33 @@
     "dev:h5": "cross-env NODE_ENV=development UNI_PLATFORM=h5 vue-cli-service uni-serve"
   },
   "dependencies": {
-    "@dcloudio/uni-app": "^2.0.0",
-    "@dcloudio/uni-app-plus": "^2.0.0",
-    "@dcloudio/uni-h5": "^2.0.0",
-    "@dcloudio/uni-mp-weixin": "^2.0.0",
-    "@dcloudio/uni-stat": "^2.0.0",
+    "core-js": "^3.6.5",
+    "regenerator-runtime": "^0.12.1",
     "vue": "^2.6.11",
-    "vuex": "^3.6.2",
-    "regenerator-runtime": "^0.12.1"
+    "vuex": "^3.6.2"
   },
   "devDependencies": {
+    "@dcloudio/types": "^2.0.0",
+    "@dcloudio/uni-automator": "^2.0.0",
     "@dcloudio/uni-cli-shared": "^2.0.0",
+    "@dcloudio/uni-i18n": "^2.0.0",
+    "@dcloudio/uni-mp-weixin": "^2.0.0",
+    "@dcloudio/uni-stat": "^2.0.0",
     "@dcloudio/uni-template-compiler": "^2.0.0",
     "@dcloudio/vue-cli-plugin-uni": "^2.0.0",
     "@dcloudio/webpack-uni-mp-loader": "^2.0.0",
     "@dcloudio/webpack-uni-pages-loader": "^2.0.0",
+    "@vue/cli-service": "^4.5.0",
     "cross-env": "^7.0.3",
+    "mini-types": "^0.1.4",
+    "miniprogram-api-typings": "^3.3.0",
+    "postcss-comment": "^2.0.0",
     "sass": "^1.32.0",
     "sass-loader": "^10.0.0",
     "vue-template-compiler": "^2.6.11"
-  }
+  },
+  "browserslist": [
+    "Android >= 4.4",
+    "ios >= 9"
+  ]
 }

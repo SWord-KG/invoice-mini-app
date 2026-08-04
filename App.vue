@@ -1,4 +1,8 @@
-﻿<script>
+<template>
+  <view></view>
+</template>
+
+<script>
 export default {
   onLaunch() { console.log('[App] 发票识别管家启动'); this.checkLogin() },
   onShow() { console.log('[App] App显示') },
