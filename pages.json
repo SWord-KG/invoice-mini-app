@@ -1,0 +1,20 @@
+﻿{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "发票识别管家", "navigationBarBackgroundColor": "#2979FF", "navigationBarTextStyle": "white" } },
+    { "path": "pages/invoice/list", "style": { "navigationBarTitleText": "发票列表", "navigationBarBackgroundColor": "#2979FF", "navigationBarTextStyle": "white" } },
+    { "path": "pages/invoice/detail", "style": { "navigationBarTitleText": "发票详情", "navigationBarBackgroundColor": "#2979FF", "navigationBarTextStyle": "white" } },
+    { "path": "pages/invoice/scan", "style": { "navigationBarTitleText": "拍照识别", "navigationBarBackgroundColor": "#2979FF", "navigationBarTextStyle": "white" } },
+    { "path": "pages/expense/index", "style": { "navigationBarTitleText": "费用统计", "navigationBarBackgroundColor": "#2979FF", "navigationBarTextStyle": "white" } },
+    { "path": "pages/mine/index", "style": { "navigationBarTitleText": "我的", "navigationBarBackgroundColor": "#2979FF", "navigationBarTextStyle": "white" } }
+  ],
+  "globalStyle": { "navigationBarTextStyle": "white", "navigationBarTitleText": "发票识别管家", "navigationBarBackgroundColor": "#2979FF", "backgroundColor": "#F5F6FA" },
+  "tabBar": {
+    "color": "#999999", "selectedColor": "#2979FF", "borderStyle": "black", "backgroundColor": "#FFFFFF",
+    "list": [
+      { "pagePath": "pages/index/index", "iconPath": "static/icons/home.png", "selectedIconPath": "static/icons/home-active.png", "text": "首页" },
+      { "pagePath": "pages/invoice/list", "iconPath": "static/icons/invoice.png", "selectedIconPath": "static/icons/invoice-active.png", "text": "发票" },
+      { "pagePath": "pages/expense/index", "iconPath": "static/icons/expense.png", "selectedIconPath": "static/icons/expense-active.png", "text": "统计" },
+      { "pagePath": "pages/mine/index", "iconPath": "static/icons/mine.png", "selectedIconPath": "static/icons/mine-active.png", "text": "我的" }
+    ]
+  }
+}
